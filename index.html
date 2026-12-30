@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VectorLock — Controller tracking for Aim Engine</title>
+<meta name="description" content="Explore VectorLock for Aim Engine. Preview stick response, see how Auto works and support development through PayPal.">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M4 20V10l8-7 8 7v10h-6v-6h-4v6z"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="6" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
+<symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8a4.9 5.4 0 1 0 0 8M7 10.6h6M7 13.4h6"/></symbol>
+</defs></svg>
+<a href="#features" class="skip">Skip to features</a>
+<header><a class="brand" href="#overview" aria-label="VectorLock home"><img class="mark" src="assets/icon.png" alt=""><img width="178" height="11" src="assets/wordmark.svg" alt="VectorLock"></a>
+<nav aria-label="Actions"><div class="palette">
+<button type="button" class="tone" aria-label="Choose accent color" aria-expanded="false" aria-controls="picker" title="Accent color"><i></i><svg viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg></button>
+<div id="picker" hidden><div class="pickTitle">Accent color <span>Pink</span></div><div class="swatches" role="group" aria-label="Accent color"></div></div></div><a class="donate" href="#support">Donate</a><a class="btn small" href="https://github.com/gjaekz/VectorLock/releases/latest/download/VectorLock.cp311-win_amd64.pyd" download="VectorLock.cp311-win_amd64.pyd">Get VectorLock <svg><use href="#download"/></svg></a></nav></header>
+<nav class="rail" aria-label="Sections">
+<a href="#overview" aria-label="Overview" aria-current="location"><svg><use href="#home"/></svg></a>
+<a href="#response" aria-label="Stick presets"><svg><use href="#wave"/></svg></a>
+<a href="#features" aria-label="Features"><svg><use href="#tune"/></svg></a>
+<a href="#install" aria-label="Install"><svg><use href="#download"/></svg></a>
+<a href="#support" aria-label="Donate"><svg><use href="#coin"/></svg></a>
+</nav>
+<div class="progress" aria-hidden="true"><span>01</span><i><b></b></i><span>05</span></div>
+<main>
+<div class="journey">
+<div class="stage" aria-hidden="true"><div class="aura"></div><div class="floor"></div><div class="stageWord"><img src="assets/wordmark.svg" alt=""></div>
+<div class="model"><img class="fallback" src="assets/stick-pink.webp" fetchpriority="high" alt=""><canvas></canvas></div></div>
+<section id="overview" aria-label="Overview">
+<h1>VectorLock</h1>
+<div class="heroCopy"><p>Controller tracking for Aim Engine</p><a class="explore" href="#response"><svg><use href="#down"/></svg>Scroll to explore</a></div>
+</section>
+<section id="response"><div class="wrap"><div class="copy">
+<p class="index">02 &nbsp; / &nbsp; Stick presets</p>
+<h2>Find your<br><em>response.</em></h2>
+<p>Try a preset to see how the right stick responds to small movements.</p>
+<div class="choices" aria-label="Stick response preview" role="group"><button>Quick</button><button aria-pressed="true">Natural</button><button>Soft</button></div>
+<p class="hint" aria-live="polite">Natural balances fine adjustments and faster turns.</p>
+</div></div></section>
+</div>
+<section id="features"><div class="wrap split">
+<div class="product"><img src="assets/panel-pink.png" loading="lazy" width="1320" height="900" alt="VectorLock desktop panel showing the live graph, Auto, Delay, Tuning and three stick presets"><div class="lens" aria-hidden="true"></div></div>
+<div class="copy"><p class="index">03 &nbsp; / &nbsp; Features</p><h2>Inside<br><em>VectorLock.</em></h2>
+<div class="features">
+<details open><summary>Auto calibration</summary><p>Strafe while tracking a moving target and let the right stick rest. Auto tests tracking and braking, measures stick drift and tunes ten sliders. Your priorities, preset, mode and Delay stay put.</p></details>
+<details><summary>Live tracking graph</summary><p>Follow horizontal and vertical error in pixels. The center line marks zero. When you lose a target, a moving pulse shows that VectorLock is ready.</p></details>
+<details><summary>Target priority</summary><p>Choose which regions to follow. Set each one to Off, Low, Medium or High, or try experimental Head focus.</p></details>
+<details><summary>Manual tuning</summary><p>Switch between Independent and Hybrid. Adjust speed, prediction, manual limit, anti-jitter, motion tracking and view response. Tuning adds strafe assist, separate axis gains, center slowdown and braking.</p></details>
+<details><summary>Timing &amp; appearance</summary><p>Toggle tracking delay, keep the panel on top or turn off the fireworks. Choose from six accent colors.</p><div class="swatches" role="group" aria-label="Preview accent color"></div></details>
+</div></div>
+</div></section>
+<section id="install"><div class="wrap split"><div class="copy">
+<p class="index">04 &nbsp; / &nbsp; Windows</p><h2>One file.<br><em>Free to use.</em></h2>
+<p>VectorLock is a Creative script for Aim Engine on Windows. You’ll need Helios and the 64-bit Python 3.11 runtime.</p>
+<a class="btn primary" href="https://github.com/gjaekz/VectorLock/releases/latest/download/VectorLock.cp311-win_amd64.pyd" download="VectorLock.cp311-win_amd64.pyd"><svg><use href="#download"/></svg>Download VectorLock</a>
+<a class="notes" href="https://github.com/gjaekz/VectorLock/releases/latest" target="_blank" rel="noopener noreferrer">Release notes <svg><use href="#out"/></svg></a>
+</div><ol><li><h3>Download the .pyd</h3><p>Keep its original filename. You only need the one file for a manual install.</p></li>
+<li><h3>Move it into Creative</h3><p>Place it in the Aim Engine folder below, then load VectorLock from the Creative tab.</p><button id="path" aria-label="Copy Creative folder path"><code>userdata\creative</code><span>Copy</span></button></li>
+<li><h3>Stay up to date</h3><p>On launch, review what changed, accept the update and restart Helios. The updater verifies the download for you.</p></li></ol></div>
+</section>
+<section id="support"><div aria-hidden="true" class="signal"><svg viewBox="0 0 1600 150" preserveAspectRatio="none"><path d="M-5 80H100 Q160 80 192 61 T260 58 C310 82 320 147 356 139 S430 2 471 16 S511 114 552 110 S599 66 624 68 S648 87 682 86 S711 80 743 80 H1605" pathLength="1"/><circle cx="744" cy="80" r="4"/></svg></div><div class="wrap split"><div class="copy">
+<p class="index">05 &nbsp; / &nbsp; Donate</p><h2>Support<br><em>VectorLock.</em></h2>
+<p>VectorLock is free. If it’s earned a spot in your setup, you can help me keep building and testing updates.</p><img class="signature" src="assets/creator.png" alt="@YC7J"></div>
+<form action="https://www.paypal.com/donate/" method="get" target="_blank" rel="noopener noreferrer">
+<input type="hidden" name="business" value="loops4jackz@gmail.com"><input type="hidden" name="currency_code" value="EUR"><input type="hidden" name="item_name" value="Support VectorLock">
+<fieldset><legend>Choose an amount <small>EUR</small></legend><div class="amounts">
+<label><input name="amount" type="radio" value="5.00" checked><span>€5</span></label>
+<label><input name="amount" type="radio" value="10.00"><span>€10</span></label>
+<label><input name="amount" type="radio" value="20.00"><span>€20</span></label>
+<label><input name="amount" type="radio" value=""><span>Other</span></label></div></fieldset>
+<button class="btn primary" type="submit">Continue to PayPal <svg><use href="#out"/></svg></button>
+<p class="fine" aria-live="polite">Review your €5 donation on PayPal before paying.</p>
+<div class="payee"><span>PayPal recipient</span><button type="button" id="email" aria-label="Copy PayPal email address">loops4jackz@gmail.com</button></div></form></div>
+<footer><span>VectorLock by @YC7J</span><a href="#overview">Back to top ↑</a></footer>
+</section></main>
+</body></html>
