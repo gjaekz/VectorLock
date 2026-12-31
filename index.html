@@ -6,9 +6,10 @@
 <meta name="description" content="Explore VectorLock for Aim Engine. Preview stick response, see how Auto works and support development through PayPal.">
 <meta name="theme-color" content="#09090b">
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="site.css?v=particles1">
+<link rel="stylesheet" href="site.css?v=dock1">
 <script defer src="site.js"></script>
 <script defer src="particles.js"></script>
+<script defer src="dock-graph.js"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -56,7 +57,23 @@
 <div class="copy"><p class="index">03 &nbsp; / &nbsp; Features</p><h2>Inside<br><em>VectorLock.</em></h2>
 <div class="features">
 <details open><summary>Auto calibration</summary><p>Strafe while tracking a moving target and let the right stick rest. Auto tests tracking and braking, measures stick drift and tunes ten sliders. Your priorities, preset, mode and Delay stay put.</p></details>
-<details><summary>Live tracking graph</summary><p>Follow horizontal and vertical error in pixels. The center line marks zero. When you lose a target, a moving pulse shows that VectorLock is ready.</p></details>
+<details id="tracking"><summary>Live tracking graph</summary><p>Follow horizontal and vertical error in pixels. The center line marks zero. When you lose a target, a moving pulse shows that VectorLock is ready.</p>
+<div class="sample" hidden>
+  <div class="sampleHead"><strong>Tracking error</strong><span>Sample data</span></div>
+  <div class="readings"><span class="horizontal">X <b></b> px</span><span class="vertical">Y <b></b> px</span><time></time></div>
+  <div class="plot">
+    <div class="ticks" aria-hidden="true"><span>+10</span><span>+5</span><span>0</span><span>−5</span><span>−10</span></div>
+    <svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="traceFill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".24"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+      <path class="grid" d="M0 0H600 M0 50H600 M0 150H600 M0 200H600 M100 0V200 M200 0V200 M300 0V200 M400 0V200 M500 0V200"/>
+      <path class="zero" d="M0 100H600"/>
+      <g class="traces"><path class="area" fill="url(#traceFill)"/><path class="yLine"/><path class="xLine"/></g>
+    </svg>
+    <div class="guide"><i></i><i></i></div>
+    <input type="range" min="0" max="60" step="1" value="60" aria-label="Inspect sample tracking error over three seconds">
+    <div class="times" aria-hidden="true"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span></div>
+  </div>
+</div></details>
 <details><summary>Target priority</summary><p>Choose which regions to follow. Set each one to Off, Low, Medium or High, or try experimental Head focus.</p></details>
 <details><summary>Manual tuning</summary><p>Switch between Independent and Hybrid. Adjust speed, prediction, manual limit, anti-jitter, motion tracking and view response. Tuning adds strafe assist, separate axis gains, center slowdown and braking.</p></details>
 <details><summary>Timing &amp; appearance</summary><p>Toggle tracking delay, keep the panel on top or turn off the fireworks. Choose from six accent colors.</p><div class="swatches" role="group" aria-label="Preview accent color"></div></details>
