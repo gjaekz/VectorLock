@@ -31,16 +31,29 @@ header nav{gap:25px}
 .rail:has(a:nth-child(4)[aria-current]){--row:3}
 .rail:has(a:nth-child(5)[aria-current]){--row:4}
 .rail:has(a:nth-child(6)[aria-current]){--row:5}
-.rail:before{content:"";position:absolute;inset:6px 6px auto;height:40px;border-radius:22px;background:var(--tint);
- transform:translateY(calc(44px * var(--row)));transition:transform .35s var(--spring),background-color .2s}
+.rail{--light:0% 50%;--bloom:-6px 0;--shift:translateY(calc(44px * var(--row)))}
+.rail:before,.rail:after{
+ content:"";position:absolute;pointer-events:none;transform:var(--shift);transition:transform .35s var(--spring)}
+.rail:before{
+ inset:6px 6px auto;height:40px;border-radius:22px;border:1px solid transparent;
+ background:
+  radial-gradient(var(--spread,72px) 42px at var(--light),color-mix(in srgb,var(--accent) 38%,transparent),transparent) padding-box,
+  linear-gradient(155deg,#18181b,#202023) padding-box,
+  radial-gradient(var(--spread,76px) 40px at var(--light),var(--accent),transparent) border-box,
+  linear-gradient(165deg,#77777f,#2c2c31 57%,#64646b) border-box;
+ box-shadow:var(--bloom) 14px -6px color-mix(in srgb,var(--accent) 54%,transparent),inset 0 0 5px #ffffff08}
+.rail:after{
+ left:0;top:19px;width:2.5px;height:14px;border-radius:3px;background:var(--accent);
+ box-shadow:0 0 5px var(--accent),0 0 13px 2px color-mix(in srgb,var(--accent) 45%,transparent)}
 .rail a{width:40px;height:40px;display:flex;align-items:center;color:#aaa9b2;border-radius:20px;position:relative;
  overflow:hidden;transition:width .34s var(--spring),color .18s,background-color .2s,transform .15s var(--ease)}
 .rail a svg{width:18px;height:18px;margin-inline:11px;transition:transform .3s var(--spring)}
-.rail a[aria-current]{color:var(--ink)}
+.rail a[aria-current]{color:var(--white)}
 .rail a:after{content:attr(aria-label);white-space:nowrap;font-size:14px;font-weight:550;opacity:0;
  transform:translateX(-6px);transition:opacity .13s,transform .2s var(--ease)}
 .rail a:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 @media(min-width:801px){
+ .rail:not(.expanded){--spread:36px}
  .rail{transition:border-radius .32s var(--ease),box-shadow .3s}
  .rail.expanded{border-radius:24px;box-shadow:0 12px 40px #0007}
  .rail.expanded a{width:154px}
@@ -230,7 +243,9 @@ summary:focus-visible{outline:none;text-decoration:underline;text-decoration-col
 @media(max-width:800px){
  .rail{flex-direction:row;left:50%;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);
   --extra:clamp(0px,100vw - 301px,96px);gap:0;box-shadow:0 6px 24px #0007}
- .rail:before{width:calc(44px + var(--extra));height:44px;transform:translateX(calc(var(--row) * 44px))}
+ .rail{--light:50% 100%;--bloom:0 5px;--shift:translateX(calc(44px * var(--row)))}
+ .rail:before{width:calc(44px + var(--extra));height:44px}
+ .rail:after{top:auto;bottom:0;left:calc(21px + var(--extra) / 2);width:14px;height:2.5px}
  .rail a{width:44px;height:44px;transition-timing-function:var(--spring)}
  .rail a svg{margin-inline:13px}
  .rail a[aria-current]{width:calc(44px + var(--extra))}
@@ -252,7 +267,7 @@ summary:focus-visible{outline:none;text-decoration:underline;text-decoration-col
  .rail{display:none}
  .heroCopy{bottom:2svh}
 }
-@media(prefers-reduced-motion:reduce){.rail:before{transition:none}}
+@media(prefers-reduced-motion:reduce){.rail:before,.rail:after{transition:none}}
 /* The desktop chart occupies the area between the preview's title and footer. */
 .sample{--secondary:#bfbec7;display:flex;flex-direction:column;background:#151517;color:var(--white);
  font:14px/1.35 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;user-select:none}
