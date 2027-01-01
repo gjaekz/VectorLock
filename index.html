@@ -6,8 +6,8 @@
 <meta name="description" content="Explore VectorLock for Aim Engine. Preview stick response, see how Auto works and support development through PayPal.">
 <meta name="theme-color" content="#09090b">
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="site.css?v=dock1">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css?v=releases1">
+<script defer src="site.js?v=releases1"></script>
 <script defer src="particles.js"></script>
 <script defer src="dock-graph.js"></script>
 </head>
@@ -16,6 +16,7 @@
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
 <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.3 7M3 5.5V11h5.5M12 7v5l3.5 2"/></symbol>
 <symbol id="home" viewBox="0 0 24 24"><path d="M4 20V10l8-7 8 7v10h-6v-6h-4v6z"/></symbol>
 <symbol id="wave" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
 <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="6" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
@@ -31,9 +32,10 @@
 <a href="#response" aria-label="Stick presets"><svg><use href="#wave"/></svg></a>
 <a href="#features" aria-label="Features"><svg><use href="#tune"/></svg></a>
 <a href="#install" aria-label="Install"><svg><use href="#download"/></svg></a>
+<a href="#releases" aria-label="Releases"><svg><use href="#history"/></svg></a>
 <a href="#support" aria-label="Donate"><svg><use href="#coin"/></svg></a>
 </nav>
-<div class="progress" aria-hidden="true"><span>01</span><i><b></b></i><span>05</span></div>
+<div class="progress" aria-hidden="true"><span>01</span><i><b></b></i><span>06</span></div>
 <main>
 <div class="particles" aria-hidden="true"></div>
 <div class="journey">
@@ -83,13 +85,27 @@
 <p class="index">04 &nbsp; / &nbsp; Windows</p><h2>One file.<br><em>Free to use.</em></h2>
 <p>VectorLock is a Creative script for Aim Engine on Windows. You’ll need Helios and the 64-bit Python 3.11 runtime.</p>
 <a class="btn primary" href="https://github.com/gjaekz/VectorLock/releases/latest/download/VectorLock.cp311-win_amd64.pyd" download="VectorLock.cp311-win_amd64.pyd"><svg><use href="#download"/></svg>Download VectorLock</a>
-<a class="notes" href="https://github.com/gjaekz/VectorLock/releases/latest" target="_blank" rel="noopener noreferrer">Release notes <svg><use href="#out"/></svg></a>
+<a class="notes" href="#releases">Release notes <svg><use href="#down"/></svg></a>
 </div><ol><li><h3>Download the .pyd</h3><p>Keep its original filename. You only need the one file for a manual install.</p></li>
-<li><h3>Move it into Creative</h3><p>Place it in the Aim Engine folder below, then load VectorLock from the Creative tab.</p><button id="path" aria-label="Copy Creative folder path"><code>userdata\creative</code><span>Copy</span></button></li>
+<li><h3>Move it into Creative</h3><p>Open this path inside the Helios scripts folder. Move the file there, then load VectorLock from the Creative tab.</p><button id="path" aria-label="Copy Creative folder path"><code>_Aim_Engine_3\<wbr>userdata\<wbr>creative</code><span>Copy</span></button></li>
 <li><h3>Stay up to date</h3><p>On launch, review what changed, accept the update and restart Helios. The updater verifies the download for you.</p></li></ol></div>
 </section>
+<section id="releases" aria-labelledby="releaseHeading"><div class="wrap split">
+<div class="releaseNav">
+<p class="index">05 &nbsp; / &nbsp; Changelog</p>
+<h2 id="releaseHeading">Release<br><em>notes.</em></h2>
+<div class="versions" role="group" aria-label="VectorLock releases"></div>
+<select aria-label="VectorLock release"></select>
+</div>
+<article aria-live="polite" aria-atomic="true">
+<div class="releaseMeta"><span class="tag"></span><time></time></div>
+<h3>VectorLock releases</h3>
+<ul></ul>
+<a class="notes" href="https://github.com/gjaekz/VectorLock/releases" target="_blank" rel="noopener noreferrer">View on GitHub <svg><use href="#out"/></svg></a>
+</article>
+</div></section>
 <section id="support"><div aria-hidden="true" class="signal"><svg viewBox="0 0 1600 150" preserveAspectRatio="none"><path d="M-5 80H100 Q160 80 192 61 T260 58 C310 82 320 147 356 139 S430 2 471 16 S511 114 552 110 S599 66 624 68 S648 87 682 86 S711 80 743 80 H1605" pathLength="1"/><circle cx="744" cy="80" r="4"/></svg></div><div class="wrap split"><div class="copy">
-<p class="index">05 &nbsp; / &nbsp; Donate</p><h2>Support<br><em>VectorLock.</em></h2>
+<p class="index">06 &nbsp; / &nbsp; Donate</p><h2>Support<br><em>VectorLock.</em></h2>
 <p>VectorLock is free. If it’s earned a spot in your setup, you can help me keep building and testing updates.</p><img class="signature" src="assets/creator.png" alt="@YC7J"></div>
 <form action="https://www.paypal.com/donate/" method="get" target="_blank" rel="noopener noreferrer">
 <input type="hidden" name="business" value="loops4jackz@gmail.com"><input type="hidden" name="currency_code" value="EUR"><input type="hidden" name="item_name" value="Support VectorLock">
